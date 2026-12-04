@@ -49,4 +49,3 @@ The simulation uses constant initial velocity and constant gravitational acceler
 
 The crosshair sets the launch direction. The game calculates the projectile's flight time and impact position at the target distance; a hit occurs when the impact point falls within a target's radius.
 
-See [project-report.md](project-report.md) for the project overview, equations, algorithm, assumptions, and presentation suggestions.
