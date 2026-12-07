@@ -1,51 +1,61 @@
-# Trajectory Trainer
+# Trajectory Trainer — Physics 1 Project
 
-A first-person 3D aim-training game for a Physics 1 projectile-motion project. Adjust practice-round speed, gravity, and target distance, then aim above glowing paper targets to compensate for projectile drop. The game tracks score, accuracy, streak, flight time, and drop.
+Trajectory Trainer is a browser-based 3D aiming game that demonstrates projectile motion. Adjust the practice-round speed, gravity, and target distance, then aim and fire at moving targets while compensating for gravity.
 
-## Step-by-step: run on Windows
+## Current game features
 
-1. Open the [Physics-1-Project repository](https://github.com/alexandretzy/Physics-1-Project).
-2. Select **Code → Download ZIP**, then extract the ZIP file. If you already cloned the repository, open that folder instead.
-3. Make sure the computer is connected to the internet. The page loads the Three.js 3D library from jsDelivr.
-4. Open the extracted **Physics-1-Project** folder.
-5. Double-click **start-game.bat**. A PowerShell window will open and your browser should open the game at [http://127.0.0.1:8788](http://127.0.0.1:8788).
-6. Keep the PowerShell window open while you play or present. It runs the small local web server the browser needs to load the 3D game.
-7. When you are finished, select the PowerShell window and press **Ctrl+C** to stop the server.
+- **10 progressive levels:** target speed and the required hit goal increase as levels advance.
+- **30-second rounds:** the on-screen timer and target counter show the current goal, such as `0 / 5`.
+- **Moving targets:** targets appear at random positions across the playable range and move with level-specific patterns.
+- **Level flow:** clearing a level shows a congratulations screen; the player chooses Continue before moving on. A failed level offers Try Again and Level Selection.
+- **Saved progress:** completed levels are stored in the browser so they remain unlocked after closing or refreshing the game.
+- **Physics controls and feedback:** change projectile speed, gravity, and target distance; view score, accuracy, flight time, gravity drop, and travel distance.
+- **Updated presentation:** dark FIELDWORK green theme, smaller first-person gun model, responsive viewport layout, and no Full Screen button.
 
-> If Windows asks whether to allow PowerShell to run, the launcher is the `serve.ps1` file included in this project. You can also start the server manually as described below.
+## Run on Windows
+
+1. Open this project folder in VS Code, or open it in File Explorer.
+2. In VS Code, choose **Terminal → New Terminal**. Make sure the terminal is in the folder containing `start-game.bat`.
+3. Run:
+
+   ```powershell
+   .\start-game.bat
+   ```
+
+   You can also double-click `start-game.bat` in File Explorer.
+4. The launcher starts the included PowerShell web server and should open the game in your browser at [http://127.0.0.1:8788](http://127.0.0.1:8788). If the browser does not open automatically, open that address yourself.
+5. Keep the PowerShell window open while playing. Press **Ctrl+C** in that window when you are finished.
+
+**Windows note:** `python3 -m http.server` requires Python, which may not be installed. Use `start-game.bat` on Windows instead. If port `8788` is already in use, check whether the game is already running at the address above; otherwise stop the earlier server window with **Ctrl+C** and run the launcher again.
 
 ## Run on macOS or Linux
 
-1. Download and extract the repository, or clone it:
-   ```sh
-   git clone https://github.com/alexandretzy/Physics-1-Project.git
-   cd Physics-1-Project
-   ```
-2. Open a terminal in the project folder.
-3. Start a local web server:
-   ```sh
-   python3 -m http.server 8788
-   ```
-4. Open [http://localhost:8788](http://localhost:8788) in a browser.
-5. Keep the terminal open while using the game. Press **Ctrl+C** in that terminal to stop the server.
+If Python 3 is installed, open a terminal in the project folder and run:
 
-Python 3 is needed for this method. If it is not installed, use a static web host such as GitHub Pages instead. The game still needs internet access to download Three.js from jsDelivr.
+```sh
+python3 -m http.server 8788
+```
 
-## Play the 30-shot challenge
+Then open [http://localhost:8788](http://localhost:8788). Keep the terminal open while playing and press **Ctrl+C** to stop the server.
 
-1. Adjust **Practice-round speed**, **Gravity**, and **Target distance** in the settings panel.
-2. Select **Start 30-shot run**.
-3. Move your mouse to aim. Click or tap to fire a practice round.
-4. Aim above each target to compensate for gravity. Greater target distance, lower speed, or stronger gravity causes more drop.
-5. Watch your score, accuracy, streak, flight time, and drop. Select **Reset** to begin a new run.
+The game loads the Three.js 3D library from jsDelivr, so an internet connection is needed when opening the page.
+
+## How to play
+
+1. Choose an unlocked level from the level map.
+2. Adjust the practice-round speed, gravity, or target distance if desired.
+3. Click **Start Level**.
+4. Move the mouse to aim and click, or tap the screen, to fire. Aim above a target to compensate for gravity drop.
+5. Hit the displayed target goal before the 30-second timer reaches zero. After a successful level, click **Continue** to return to the level map. If time expires, choose **Try Again** or **Level Selection**.
 
 ## Physics model
 
-The simulation uses constant initial velocity and constant gravitational acceleration, and ignores air resistance. It calculates projectile position at the target plane with:
+The game models ideal projectile motion with constant launch speed and constant downward gravitational acceleration. It ignores air resistance. For a launch direction with components `vₓ` and `vᵧ`:
 
-- Horizontal motion: `x(t) = x₀ + vₓt`
-- Vertical motion: `y(t) = y₀ + vᵧt − ½gt²`
-- Vertical drop: `Δy = ½gt²`
+- Horizontal position: `x(t) = x₀ + vₓt`
+- Vertical position: `y(t) = y₀ + vᵧt − ½gt²`
+- Gravity drop relative to the no-gravity path: `Δy = ½gt²`
 
-The crosshair sets the launch direction. The game calculates the projectile's flight time and impact position at the target distance; a hit occurs when the impact point falls within a target's radius.
+The simulation calculates the projectile's travel time to the target distance, predicts its impact position, and checks whether it intersects a moving target. The crosshair sets the initial direction; aiming above the target compensates for the modeled drop.
 
+See [project-report.md](project-report.md) for the project report and additional presentation notes.
