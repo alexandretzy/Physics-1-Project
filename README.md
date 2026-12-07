@@ -57,5 +57,3 @@ The game models ideal projectile motion with constant launch speed and constant 
 - Gravity drop relative to the no-gravity path: `Δy = ½gt²`
 
 The simulation calculates the projectile's travel time to the target distance, predicts its impact position, and checks whether it intersects a moving target. The crosshair sets the initial direction; aiming above the target compensates for the modeled drop.
-
-See [project-report.md](project-report.md) for the project report and additional presentation notes.
