@@ -38,7 +38,7 @@ python3 -m http.server 8788
 
 Then open [http://localhost:8788](http://localhost:8788). Keep the terminal open while playing and press **Ctrl+C** to stop the server.
 
-The game loads the Three.js 3D library from jsDelivr, so an internet connection is needed when opening the page.
+The project includes Three.js 0.187.0 locally in `vendor/three/`, and no online fonts or other runtime assets are required. After downloading or cloning the full project, you can play offline by starting the local server using the steps above. Do not open `index.html` directly as a file; use the local server so the browser can load the JavaScript module.
 
 ## How to play
 
